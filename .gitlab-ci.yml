@@ -1,19 +1,26 @@
 image: maven:3-openjdk-11
 
 stages:
-    - build
+    - install
     - test
 
-build-job:       # This job runs in the build stage, which runs first.
-  stage: build
+dependencies:
+  stage: install
   script:
-    - echo "Compiling the code..."
-    - mvn install
-    - echo "Compile complete."
+    - echo "installing dependencies..."
+    - mvn install -DskipTests
+    - echo "Install complete."
 
-test-job:
+test-default-board-size:
     stage: test
     script:
         - echo "Testing started..."
-        - mvn test
+        - mvn test -Dtest="DefaultBoardSizePlayTest"
+        - echo "Testing complete."
+
+test-variable-board-size:
+    stage: test
+    script:
+        - echo "Testing started..."
+        - mvn test -Dtest="VariableBoardSizePlayTest"
         - echo "Testing complete."
