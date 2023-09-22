@@ -1,26 +1,32 @@
 image: maven:3-openjdk-11
 
+workflow:
+  name: "Workflow for the TicTacToe assignment"
+  rules:
+    - if: $CI_COMMIT_BRANCH =~ /^verify\//
+
 stages:
-    - install
+    - build
     - test
 
-dependencies:
-  stage: install
+# install the java dependencies
+install-dependencies:
+  stage: build
   script:
-    - echo "installing dependencies..."
     - mvn install -DskipTests
-    - echo "Install complete."
 
+# test the tictactoe model with a default board size of 3 x 3
 test-default-board-size:
     stage: test
+    rules:
+      - if: $CI_COMMIT_BRANCH =~ /^verify\/model/
     script:
-        - echo "Testing started..."
         - mvn test -Dtest="DefaultBoardSizePlayTest"
-        - echo "Testing complete."
 
+# test the tictactoe model with a variable board size of n x n
 test-variable-board-size:
     stage: test
+    rules:
+      - if: $CI_COMMIT_BRANCH =~ /^verify\/model/
     script:
-        - echo "Testing started..."
         - mvn test -Dtest="VariableBoardSizePlayTest"
-        - echo "Testing complete."
