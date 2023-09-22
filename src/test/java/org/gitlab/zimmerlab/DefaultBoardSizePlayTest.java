@@ -125,7 +125,7 @@ public class DefaultBoardSizePlayTest extends PlayTestMethods {
 	@DisplayName("draw detected")
 	public void checkDraw() {
 
-		Object gameObject = TestUtils.getNewTicTacToeClass(BOARD_SIZE);
+		Object gameObject = TestUtils.getNewTicTacToeObject(BOARD_SIZE);
 
 		((BasicBoard) gameObject).getBoard()[0][0] = 1;
 		((BasicBoard) gameObject).getBoard()[0][1] = 2;

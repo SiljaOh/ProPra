@@ -10,7 +10,7 @@ public abstract class PlayTestMethods {
 	 */
 	public void checkBoardSize(int boardSize) {
 
-		Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 		BasicBoard bb = (BasicBoard) gameObject;
 
 		assert bb != null;
@@ -25,7 +25,7 @@ public abstract class PlayTestMethods {
 	 */
 	public void makeSingleFirstMovePlayer1(int boardSize) {
 
-		Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 		((Game) gameObject).makeMove(true, 2, 2);
 
@@ -46,7 +46,7 @@ public abstract class PlayTestMethods {
 	 */
 	public void makeSingleFirstMovePlayer2(int boardSize) {
 
-		Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 		((Game) gameObject).makeMove(false, 2, 2);
 
@@ -67,7 +67,7 @@ public abstract class PlayTestMethods {
 	 */
 	public void checkXandYPlayer1(int boardSize) {
 
-		Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 		boolean valid = ((Game) gameObject).makeMove(true, 1, 2);
 
@@ -93,7 +93,7 @@ public abstract class PlayTestMethods {
 		for (int y = 0; y < boardSize; y++) {
 			for (int x = 0; x < boardSize; x++) {
 
-				Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+				Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 				boolean valid = ((Game) gameObject).makeMove(true, x, y);
 
@@ -119,7 +119,7 @@ public abstract class PlayTestMethods {
 	 */
 	public void moveOutOfBoundsLeft(int boardSize) {
 
-		Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 		boolean valid = ((Game) gameObject).makeMove(true, -1, 0);
 
@@ -140,7 +140,7 @@ public abstract class PlayTestMethods {
 	 */
 	public void moveOutOfBoundsRight(int boardSize) {
 
-		Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 		boolean valid = ((Game) gameObject).makeMove(true, boardSize + 1, 0);
 
@@ -161,7 +161,7 @@ public abstract class PlayTestMethods {
 	 */
 	public void moveOutOfBoundsTop(int boardSize) {
 
-		Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 		boolean valid = ((Game) gameObject).makeMove(true, 0, -1);
 
@@ -182,7 +182,7 @@ public abstract class PlayTestMethods {
 	 */
 	public void moveOutOfBoundsRightVertical(int boardSize) {
 
-		Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 		boolean valid = ((Game) gameObject).makeMove(true, 0, boardSize + 1);
 
@@ -202,7 +202,7 @@ public abstract class PlayTestMethods {
 	 */
 	public void occupiedFieldSame(int boardSize) {
 
-		Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 		((Game) gameObject).makeMove(true, 1, 1);
 
@@ -228,7 +228,7 @@ public abstract class PlayTestMethods {
 	 */
 	public void occupiedFieldOther(int boardSize) {
 
-		Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 		((Game) gameObject).makeMove(true, 1, 1);
 
@@ -248,7 +248,7 @@ public abstract class PlayTestMethods {
 			}
 		}
 
-		Object gameObject2 = TestUtils.getNewTicTacToeClass(boardSize);
+		Object gameObject2 = TestUtils.getNewTicTacToeObject(boardSize);
 
 		((Game) gameObject2).makeMove(false, 1, 1);
 
@@ -274,7 +274,7 @@ public abstract class PlayTestMethods {
 	 */
 	public void checkGameStateRunning(int boardSize) {
 
-		Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 		((Game) gameObject).makeMove(true, 1, 1);
 
@@ -288,7 +288,7 @@ public abstract class PlayTestMethods {
 
 		for (int y = 0; y < boardSize; y++) {
 
-			Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+			Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 			for (int x = 0; x < boardSize; x++) {
 				((Game) gameObject).makeMove(true, x, y);
@@ -305,7 +305,7 @@ public abstract class PlayTestMethods {
 
 		for (int y = 0; y < boardSize; y++) {
 
-			Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+			Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 			for (int x = 0; x < boardSize; x++) {
 				((Game) gameObject).makeMove(false, x, y);
@@ -322,7 +322,7 @@ public abstract class PlayTestMethods {
 
 		for (int y = 0; y < boardSize; y++) {
 
-			Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+			Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 			for (int x = 0; x < boardSize; x++) {
 				((Game) gameObject).makeMove(true, y, x);
@@ -339,7 +339,7 @@ public abstract class PlayTestMethods {
 
 		for (int y = 0; y < boardSize; y++) {
 
-			Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+			Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 			for (int x = 0; x < boardSize; x++) {
 				((Game) gameObject).makeMove(false, y, x);
@@ -354,7 +354,7 @@ public abstract class PlayTestMethods {
 	 */
 	public void checkDiagonalWinConditionDetectedPlayer1(int boardSize) {
 
-		Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 		for (int x = 0; x < boardSize; x++) {
 			((Game) gameObject).makeMove(true, x, x);
@@ -368,7 +368,7 @@ public abstract class PlayTestMethods {
 	 */
 	public void checkDiagonalWinConditionDetectedPlayer2(int boardSize) {
 
-		Object gameObject = TestUtils.getNewTicTacToeClass(boardSize);
+		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 		for (int x = 0; x < boardSize; x++) {
 			((Game) gameObject).makeMove(false, x, x);
