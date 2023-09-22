@@ -18,9 +18,4 @@ public interface Game {
 	 * @return the current game status.
 	 */
 	public GameStatus gameStatus();
-
-	/**
-	 * Print the current state of the board to STDOUT.
-	 */
-	public void print();
 }
