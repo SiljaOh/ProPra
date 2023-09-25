@@ -1,4 +1,4 @@
-package org.gitlab.zimmerlab;
+package de.lmu.bio.ifi;
 
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
@@ -10,9 +10,9 @@ public class TestUtils {
 
 	public static ClassInfoList getClassesImplementingGameInterface() {
 		try (ScanResult scanResult = new ClassGraph()
-				.enableAllInfo().acceptPackages("org.gitlab.zimmerlab").scan()) {
+				.enableAllInfo().acceptPackages("de.lmu.bio.ifi").scan()) {
 
-			return scanResult.getClassesImplementing("org.gitlab.zimmerlab.Game");
+			return scanResult.getClassesImplementing("de.lmu.bio.ifi");
 
 		} catch (Exception e) {
 			e.printStackTrace();

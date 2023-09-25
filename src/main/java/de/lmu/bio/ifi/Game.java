@@ -1,4 +1,4 @@
-package org.gitlab.zimmerlab;
+package de.lmu.bio.ifi;
 
 public interface Game {
 

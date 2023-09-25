@@ -1,6 +1,6 @@
-package org.gitlab.zimmerlab;
+package de.lmu.bio.ifi;
 
-import org.gitlab.zimmerlab.basicpackage.BasicBoard;
+import de.lmu.bio.ifi.basicpackage.BasicBoard;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
