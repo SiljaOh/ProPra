@@ -12,7 +12,7 @@ public class TestUtils {
 		try (ScanResult scanResult = new ClassGraph()
 				.enableAllInfo().acceptPackages("de.lmu.bio.ifi").scan()) {
 
-			return scanResult.getClassesImplementing("de.lmu.bio.ifi");
+			return scanResult.getClassesImplementing("de.lmu.bio.ifi.Game");
 
 		} catch (Exception e) {
 			e.printStackTrace();
