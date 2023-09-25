@@ -8,6 +8,7 @@ workflow:
 stages:
     - build
     - test
+    - check-jar
 
 # install the java dependencies
 install-dependencies:
@@ -20,6 +21,7 @@ test-model-class:
   stage: test
   rules:
     - if: $CI_COMMIT_BRANCH =~ /^verify\/basic/
+    - if: $CI_COMMIT_BRANCH =~ /^verify\/all/
   script:
     - mvn test -Dtest="BasicTest"
 
@@ -28,6 +30,7 @@ test-default-board-size:
     stage: test
     rules:
       - if: $CI_COMMIT_BRANCH =~ /^verify\/model/
+      - if: $CI_COMMIT_BRANCH =~ /^verify\/all/
     script:
         - mvn test -Dtest="DefaultBoardSizePlayTest"
 
@@ -36,5 +39,31 @@ test-variable-board-size:
     stage: test
     rules:
       - if: $CI_COMMIT_BRANCH =~ /^verify\/model/
+      - if: $CI_COMMIT_BRANCH =~ /^verify\/all/
     script:
         - mvn test -Dtest="VariableBoardSizePlayTest"
+
+# test whether a single jar file exists within the ./jar/ directory
+jar-exists:
+    stage: check-jar
+    rules:
+      - if: $CI_COMMIT_BRANCH =~ /^verify\/jar/
+      - if: $CI_COMMIT_BRANCH =~ /^verify\/all/
+    script:
+        - /bin/bash ./src/test/test-jar-exists.sh
+
+jar-has-sources:
+    stage: check-jar
+    rules:
+      - if: $CI_COMMIT_BRANCH =~ /^verify\/jar/
+      - if: $CI_COMMIT_BRANCH =~ /^verify\/all/
+    script:
+        - /bin/bash ./src/test/test-jar-sources.sh
+
+jar-is-executable:
+    stage: check-jar
+    rules:
+      - if: $CI_COMMIT_BRANCH =~ /^verify\/jar/
+      - if: $CI_COMMIT_BRANCH =~ /^verify\/all/
+    script:
+        - /bin/bash ./src/test/test-jar-executable.sh
