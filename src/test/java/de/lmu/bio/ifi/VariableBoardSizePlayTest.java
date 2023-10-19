@@ -76,6 +76,18 @@ public class VariableBoardSizePlayTest extends PlayTestMethods {
 	}
 
 	@Test
+	@DisplayName("player 1 can not move twice")
+	public void samePlayerMovesTwicePlayer1() {
+		super.samePlayerMovesTwice(BOARD_SIZE, true);
+	}
+
+	@Test
+	@DisplayName("player 2 can not move twice")
+	public void samePlayerMovesTwicePlayer2() {
+		super.samePlayerMovesTwice(BOARD_SIZE, false);
+	}
+
+	@Test
 	@DisplayName("game state is 'running' after first move")
 	public void checkGameStateRunning() {
 		super.checkGameStateRunning(BOARD_SIZE);
@@ -84,37 +96,49 @@ public class VariableBoardSizePlayTest extends PlayTestMethods {
 	@Test
 	@DisplayName("row win condition detected for player 1")
 	public void checkRowWinConditionDetectedPlayer1() {
-		super.checkRowWinConditionDetectedPlayer1(BOARD_SIZE);
+		super.checkRowWinConditionDetected(BOARD_SIZE, true);
 	}
 
 	@Test
 	@DisplayName("row win condition detected for player 2")
 	public void checkRowWinConditionDetectedPlayer2() {
-		super.checkRowWinConditionDetectedPlayer2(BOARD_SIZE);
+		super.checkRowWinConditionDetected(BOARD_SIZE, false);
 	}
 
 	@Test
 	@DisplayName("column win condition detected for player 1")
 	public void checkColWinConditionDetectedPlayer1() {
-		super.checkColWinConditionDetectedPlayer1(BOARD_SIZE);
+		super.checkColWinConditionDetected(BOARD_SIZE, true);
 	}
 
 	@Test
 	@DisplayName("column win condition detected for player 2")
 	public void checkColWinConditionDetectedPlayer2() {
-		super.checkColWinConditionDetectedPlayer2(BOARD_SIZE);
+		super.checkColWinConditionDetected(BOARD_SIZE, false);
 	}
 
 	@Test
-	@DisplayName("diagonal win condition detected for player 1")
-	public void checkDiagonalWinConditionDetectedPlayer1() {
-		super.checkDiagonalWinConditionDetectedPlayer1(BOARD_SIZE);
+	@DisplayName("diagonal win condition left to right detected for player 1")
+	public void checkDiagonalWinConditionDetectedLeftToRightPlayer1() {
+		super.checkDiagonalWinConditionDetectedLeftToRight(BOARD_SIZE, true);
 	}
 
 	@Test
-	@DisplayName("diagonal win condition detected for player 2")
-	public void checkDiagonalWinConditionDetectedPlayer2() {
-		super.checkDiagonalWinConditionDetectedPlayer2(BOARD_SIZE);
+	@DisplayName("diagonal win condition left to right detected for player 2")
+	public void checkDiagonalWinConditionDetectedLeftToRightPlayer2() {
+		super.checkDiagonalWinConditionDetectedLeftToRight(BOARD_SIZE, false);
+	}
+
+	@Test
+	@DisplayName("diagonal win condition right to left detected for player 1")
+	public void checkDiagonalWinConditionDetectedRightToLeftPlayer1() {
+		super.checkDiagonalWinConditionDetectedRightToLeft(BOARD_SIZE, true);
+	}
+
+	@Test
+	@DisplayName("diagonal win condition right to left detected for player 2")
+	public void checkDiagonalWinConditionDetectedRightToLeftPlayer2() {
+		super.checkDiagonalWinConditionDetectedRightToLeft(BOARD_SIZE, false);
 	}
 
 	/**
@@ -127,35 +151,36 @@ public class VariableBoardSizePlayTest extends PlayTestMethods {
 		
 		Object gameObject = TestUtils.getNewTicTacToeObject(BOARD_SIZE);
 
-		((BasicBoard) gameObject).getBoard()[0][0] = 1;
-		((BasicBoard) gameObject).getBoard()[0][1] = 2;
-		((BasicBoard) gameObject).getBoard()[0][2] = 1;
-		((BasicBoard) gameObject).getBoard()[0][3] = 2;
-		((BasicBoard) gameObject).getBoard()[0][4] = 1;
+		((Game) gameObject).makeMove(true, 0, 0);
+		((Game) gameObject).makeMove(false, 1, 0);
+		((Game) gameObject).makeMove(true, 2, 0);
+		((Game) gameObject).makeMove(false, 3, 0);
+		((Game) gameObject).makeMove(true, 4, 0);
 
-		((BasicBoard) gameObject).getBoard()[1][0] = 2;
-		((BasicBoard) gameObject).getBoard()[1][1] = 1;
-		((BasicBoard) gameObject).getBoard()[1][2] = 1;
-		((BasicBoard) gameObject).getBoard()[1][3] = 1;
-		((BasicBoard) gameObject).getBoard()[1][4] = 2;
+		((Game) gameObject).makeMove(false, 0, 1);
+		((Game) gameObject).makeMove(true, 1, 1);
+		((Game) gameObject).makeMove(false, 1, 2);
+		((Game) gameObject).makeMove(true, 2, 1);
+		((Game) gameObject).makeMove(false, 3, 2);
 
-		((BasicBoard) gameObject).getBoard()[2][0] = 1;
-		((BasicBoard) gameObject).getBoard()[2][1] = 1;
-		((BasicBoard) gameObject).getBoard()[2][2] = 2;
-		((BasicBoard) gameObject).getBoard()[2][3] = 2;
-		((BasicBoard) gameObject).getBoard()[2][4] = 1;
+		((Game) gameObject).makeMove(true, 3, 1);
+		((Game) gameObject).makeMove(false, 4, 1);
+		((Game) gameObject).makeMove(true, 0, 2);
+		((Game) gameObject).makeMove(false, 2, 2);
+		((Game) gameObject).makeMove(true, 4, 2);
 
-		((BasicBoard) gameObject).getBoard()[3][0] = 2;
-		((BasicBoard) gameObject).getBoard()[3][1] = 2;
-		((BasicBoard) gameObject).getBoard()[3][2] = 1;
-		((BasicBoard) gameObject).getBoard()[3][3] = 1;
-		((BasicBoard) gameObject).getBoard()[3][4] = 2;
+		((Game) gameObject).makeMove(false, 0, 3);
+		((Game) gameObject).makeMove(true, 1, 3);
+		((Game) gameObject).makeMove(false, 2, 3);
+		((Game) gameObject).makeMove(true, 3, 3);
+		((Game) gameObject).makeMove(false, 4, 3);
 
-		((BasicBoard) gameObject).getBoard()[4][0] = 1;
-		((BasicBoard) gameObject).getBoard()[4][1] = 1;
-		((BasicBoard) gameObject).getBoard()[4][2] = 2;
-		((BasicBoard) gameObject).getBoard()[4][3] = 2;
-		((BasicBoard) gameObject).getBoard()[4][4] = 1;
+		((Game) gameObject).makeMove(true, 0, 4);
+		((Game) gameObject).makeMove(false, 1, 4);
+		((Game) gameObject).makeMove(true, 2, 4);
+		((Game) gameObject).makeMove(false, 3, 4);
+		((Game) gameObject).makeMove(true, 4, 4);
+
 		
 		Assertions.assertEquals(GameStatus.DRAW, ((Game) gameObject).gameStatus());
 	}

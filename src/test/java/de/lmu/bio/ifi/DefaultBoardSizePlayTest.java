@@ -76,6 +76,18 @@ public class DefaultBoardSizePlayTest extends PlayTestMethods {
 	}
 
 	@Test
+	@DisplayName("player 1 can not move twice")
+	public void samePlayerMovesTwicePlayer1() {
+		super.samePlayerMovesTwice(BOARD_SIZE, true);
+	}
+
+	@Test
+	@DisplayName("player 2 can not move twice")
+	public void samePlayerMovesTwicePlayer2() {
+		super.samePlayerMovesTwice(BOARD_SIZE, false);
+	}
+
+	@Test
 	@DisplayName("game state is 'running' after first move")
 	public void checkGameStateRunning() {
 		super.checkGameStateRunning(BOARD_SIZE);
@@ -84,38 +96,51 @@ public class DefaultBoardSizePlayTest extends PlayTestMethods {
 	@Test
 	@DisplayName("row win condition detected for player 1")
 	public void checkRowWinConditionDetectedPlayer1() {
-		super.checkRowWinConditionDetectedPlayer1(BOARD_SIZE);
+		super.checkRowWinConditionDetected(BOARD_SIZE, true);
 	}
 
 	@Test
 	@DisplayName("row win condition detected for player 2")
 	public void checkRowWinConditionDetectedPlayer2() {
-		super.checkRowWinConditionDetectedPlayer2(BOARD_SIZE);
+		super.checkRowWinConditionDetected(BOARD_SIZE, false);
 	}
 
 	@Test
 	@DisplayName("column win condition detected for player 1")
 	public void checkColWinConditionDetectedPlayer1() {
-		super.checkColWinConditionDetectedPlayer1(BOARD_SIZE);
+		super.checkColWinConditionDetected(BOARD_SIZE, true);
 	}
 
 	@Test
 	@DisplayName("column win condition detected for player 2")
 	public void checkColWinConditionDetectedPlayer2() {
-		super.checkColWinConditionDetectedPlayer2(BOARD_SIZE);
+		super.checkColWinConditionDetected(BOARD_SIZE, false);
 	}
 
 	@Test
-	@DisplayName("diagonal win condition detected for player 1")
-	public void checkDiagonalWinConditionDetectedPlayer1() {
-		super.checkDiagonalWinConditionDetectedPlayer1(BOARD_SIZE);
+	@DisplayName("diagonal win condition left to right detected for player 1")
+	public void checkDiagonalWinConditionDetectedLeftToRightPlayer1() {
+		super.checkDiagonalWinConditionDetectedLeftToRight(BOARD_SIZE, true);
 	}
 
 	@Test
-	@DisplayName("diagonal win condition detected for player 2")
-	public void checkDiagonalWinConditionDetectedPlayer2() {
-		super.checkDiagonalWinConditionDetectedPlayer2(BOARD_SIZE);
+	@DisplayName("diagonal win condition left to right detected for player 2")
+	public void checkDiagonalWinConditionDetectedLeftToRightPlayer2() {
+		super.checkDiagonalWinConditionDetectedLeftToRight(BOARD_SIZE, false);
 	}
+
+	@Test
+	@DisplayName("diagonal win condition right to left detected for player 1")
+	public void checkDiagonalWinConditionDetectedRightToLeftPlayer1() {
+		super.checkDiagonalWinConditionDetectedRightToLeft(BOARD_SIZE, true);
+	}
+
+	@Test
+	@DisplayName("diagonal win condition right to left detected for player 2")
+	public void checkDiagonalWinConditionDetectedRightToLeftPlayer2() {
+		super.checkDiagonalWinConditionDetectedRightToLeft(BOARD_SIZE, false);
+	}
+
 
 	/**
 	 * Check if a draw is detected correctly. This means that there are no empty fields and
@@ -127,15 +152,15 @@ public class DefaultBoardSizePlayTest extends PlayTestMethods {
 
 		Object gameObject = TestUtils.getNewTicTacToeObject(BOARD_SIZE);
 
-		((BasicBoard) gameObject).getBoard()[0][0] = 1;
-		((BasicBoard) gameObject).getBoard()[0][1] = 2;
-		((BasicBoard) gameObject).getBoard()[0][2] = 1;
-		((BasicBoard) gameObject).getBoard()[1][0] = 2;
-		((BasicBoard) gameObject).getBoard()[1][1] = 1;
-		((BasicBoard) gameObject).getBoard()[1][2] = 1;
-		((BasicBoard) gameObject).getBoard()[2][0] = 2;
-		((BasicBoard) gameObject).getBoard()[2][1] = 1;
-		((BasicBoard) gameObject).getBoard()[2][2] = 2;
+		((Game) gameObject).makeMove(true, 0, 0);
+		((Game) gameObject).makeMove(false, 0, 1);
+		((Game) gameObject).makeMove(true, 0, 2);
+		((Game) gameObject).makeMove(false, 1, 0);
+		((Game) gameObject).makeMove(true, 1, 1);
+		((Game) gameObject).makeMove(false, 2, 0);
+		((Game) gameObject).makeMove(true, 2, 1);
+		((Game) gameObject).makeMove(false, 2, 2);
+		((Game) gameObject).makeMove(true, 1, 2);
 
 		Assertions.assertEquals(GameStatus.DRAW, ((Game) gameObject).gameStatus());
 

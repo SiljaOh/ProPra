@@ -270,6 +270,25 @@ public abstract class PlayTestMethods {
 	}
 
 	/**
+	 * Check if the makeMove method denies the same player to play twice.
+	 *
+	 * @param boardSize the size of the quadradic board
+	 * @param playerOne true if player 1, else player 2
+	 */
+	public void samePlayerMovesTwice(int boardSize, boolean playerOne) {
+
+		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
+
+		boolean moveValid1 = ((Game) gameObject).makeMove(playerOne, boardSize - 1, boardSize - 1);
+
+		Assertions.assertTrue(moveValid1);
+
+		boolean moveValid2 = ((Game) gameObject).makeMove(playerOne, boardSize - 2, boardSize - 1);
+
+		Assertions.assertFalse(moveValid2);
+	}
+
+	/**
 	 * Check if the game state is RUNNING after the first move.
 	 */
 	public void checkGameStateRunning(int boardSize) {
@@ -284,67 +303,79 @@ public abstract class PlayTestMethods {
 	/**
 	 * Check if the win condition that a row is occupied by the same player is detected correctly.
 	 */
-	public void checkRowWinConditionDetectedPlayer1(int boardSize) {
+	public void checkRowWinConditionDetected(int boardSize, boolean playerOne) {
 
 		for (int y = 0; y < boardSize; y++) {
+
+			int yOther = ((y+1) < boardSize) ? y+1 : 0;
 
 			Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 			for (int x = 0; x < boardSize; x++) {
-				((Game) gameObject).makeMove(true, x, y);
+
+				((Game) gameObject).makeMove(playerOne, x, y);
+
+				if (x < boardSize - 1) {
+					((Game) gameObject).makeMove(!playerOne, x, yOther);
+				}
 			}
 
-			Assertions.assertEquals(GameStatus.PLAYER_1_WON, ((Game) gameObject).gameStatus());
-		}
-	}
-
-	/**
-	 * Check if the win condition that a row is occupied by the same player is detected correctly.
-	 */
-	public void checkRowWinConditionDetectedPlayer2(int boardSize) {
-
-		for (int y = 0; y < boardSize; y++) {
-
-			Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
-
-			for (int x = 0; x < boardSize; x++) {
-				((Game) gameObject).makeMove(false, x, y);
+			if (playerOne) {
+				Assertions.assertEquals(GameStatus.PLAYER_1_WON, ((Game) gameObject).gameStatus());
+			} else {
+				Assertions.assertEquals(GameStatus.PLAYER_2_WON, ((Game) gameObject).gameStatus());
 			}
-
-			Assertions.assertEquals(GameStatus.PLAYER_2_WON, ((Game) gameObject).gameStatus());
 		}
 	}
 
 	/**
 	 * Check if the win condition that a column is occupied by the same player is detected correctly.
 	 */
-	public void checkColWinConditionDetectedPlayer1(int boardSize) {
+	public void checkColWinConditionDetected(int boardSize, boolean playerOne) {
 
-		for (int y = 0; y < boardSize; y++) {
+		for (int x = 0; x < boardSize; x++) {
+
+			int xOther = ((x+1) < boardSize) ? x+1 : 0;
 
 			Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
-			for (int x = 0; x < boardSize; x++) {
-				((Game) gameObject).makeMove(true, y, x);
+			for (int y = 0; y < boardSize; y++) {
+				((Game) gameObject).makeMove(playerOne, x, y);
+
+				if (y < boardSize - 1) {
+					((Game) gameObject).makeMove(!playerOne, xOther, y);
+				}
 			}
 
-			Assertions.assertEquals(GameStatus.PLAYER_1_WON, ((Game) gameObject).gameStatus());
+			if (playerOne) {
+				Assertions.assertEquals(GameStatus.PLAYER_1_WON, ((Game) gameObject).gameStatus());
+			} else {
+				Assertions.assertEquals(GameStatus.PLAYER_2_WON, ((Game) gameObject).gameStatus());
+			}
 		}
 	}
 
 	/**
-	 * Check if the win condition that a column is occupied by the same player is detected correctly.
+	 * Check if the win condition that a diagonal is occupied by the same player is detected correctly.
 	 */
-	public void checkColWinConditionDetectedPlayer2(int boardSize) {
+	public void checkDiagonalWinConditionDetectedLeftToRight(int boardSize, boolean playerOne) {
 
-		for (int y = 0; y < boardSize; y++) {
+		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
-			Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
+		for (int x = 0; x < boardSize; x++) {
 
-			for (int x = 0; x < boardSize; x++) {
-				((Game) gameObject).makeMove(false, y, x);
+			((Game) gameObject).makeMove(playerOne, x, x);
+
+			int xOther = x+1;
+
+			if (xOther < boardSize) {
+				((Game) gameObject).makeMove(!playerOne, xOther, x);
 			}
+		}
 
+		if (playerOne) {
+			Assertions.assertEquals(GameStatus.PLAYER_1_WON, ((Game) gameObject).gameStatus());
+		} else {
 			Assertions.assertEquals(GameStatus.PLAYER_2_WON, ((Game) gameObject).gameStatus());
 		}
 	}
@@ -352,28 +383,25 @@ public abstract class PlayTestMethods {
 	/**
 	 * Check if the win condition that a diagonal is occupied by the same player is detected correctly.
 	 */
-	public void checkDiagonalWinConditionDetectedPlayer1(int boardSize) {
+	public void checkDiagonalWinConditionDetectedRightToLeft(int boardSize, boolean playerOne) {
 
 		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
 
 		for (int x = 0; x < boardSize; x++) {
-			((Game) gameObject).makeMove(true, x, x);
+
+			((Game) gameObject).makeMove(playerOne, boardSize - 1 - x, x);
+
+			int xOther = x+1;
+
+			if (xOther < boardSize) {
+				((Game) gameObject).makeMove(!playerOne, boardSize - 1 - xOther, x);
+			}
 		}
 
-		Assertions.assertEquals(GameStatus.PLAYER_1_WON, ((Game) gameObject).gameStatus());
-	}
-
-	/**
-	 * Check if the win condition that a diagonal is occupied by the same player is detected correctly.
-	 */
-	public void checkDiagonalWinConditionDetectedPlayer2(int boardSize) {
-
-		Object gameObject = TestUtils.getNewTicTacToeObject(boardSize);
-
-		for (int x = 0; x < boardSize; x++) {
-			((Game) gameObject).makeMove(false, x, x);
+		if (playerOne) {
+			Assertions.assertEquals(GameStatus.PLAYER_1_WON, ((Game) gameObject).gameStatus());
+		} else {
+			Assertions.assertEquals(GameStatus.PLAYER_2_WON, ((Game) gameObject).gameStatus());
 		}
-
-		Assertions.assertEquals(GameStatus.PLAYER_2_WON, ((Game) gameObject).gameStatus());
 	}
 }
