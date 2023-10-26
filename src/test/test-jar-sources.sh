@@ -17,7 +17,8 @@ fi
 
 content=$(jar -tf "$jar_file" | grep -E "^de/lmu/bio/")
 
-class_files=$(echo "$content" | grep -E ".+\.class")
+# retrieve all class files without inner classes
+class_files=$(echo "$content" | grep -E ".+\.class" | grep -Ev "\\\$")
 
 has_error=0
 
