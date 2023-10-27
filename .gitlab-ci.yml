@@ -4,6 +4,7 @@ workflow:
   name: "Workflow for the TicTacToe assignment"
   rules:
     - if: $CI_COMMIT_BRANCH =~ /^verify\//
+    - if: $CI_COMMIT_BRANCH =~ /^grading\//
 
 stages:
     - build
@@ -21,7 +22,7 @@ test-model-class:
   stage: test
   rules:
     - if: $CI_COMMIT_BRANCH =~ /^verify\/basic/
-    - if: $CI_COMMIT_BRANCH =~ /^verify\/all/
+    - if: $CI_COMMIT_BRANCH =~ /^grading\/sub1/
   script:
     - mvn test -Dtest="BasicTest"
 
@@ -30,7 +31,7 @@ test-default-board-size:
     stage: test
     rules:
       - if: $CI_COMMIT_BRANCH =~ /^verify\/model/
-      - if: $CI_COMMIT_BRANCH =~ /^verify\/all/
+      - if: $CI_COMMIT_BRANCH =~ /^grading\/sub1/
     script:
         - mvn test -Dtest="DefaultBoardSizePlayTest"
 
@@ -39,7 +40,7 @@ test-variable-board-size:
     stage: test
     rules:
       - if: $CI_COMMIT_BRANCH =~ /^verify\/model/
-      - if: $CI_COMMIT_BRANCH =~ /^verify\/all/
+      - if: $CI_COMMIT_BRANCH =~ /^grading\/sub1/
     script:
         - mvn test -Dtest="VariableBoardSizePlayTest"
 
@@ -48,7 +49,7 @@ jar-exists:
     stage: check-jar
     rules:
       - if: $CI_COMMIT_BRANCH =~ /^verify\/jar/
-      - if: $CI_COMMIT_BRANCH =~ /^verify\/all/
+      - if: $CI_COMMIT_BRANCH =~ /^grading\/sub1/
     script:
         - /bin/bash ./src/test/test-jar-exists.sh
 
@@ -56,7 +57,7 @@ jar-has-sources:
     stage: check-jar
     rules:
       - if: $CI_COMMIT_BRANCH =~ /^verify\/jar/
-      - if: $CI_COMMIT_BRANCH =~ /^verify\/all/
+      - if: $CI_COMMIT_BRANCH =~ /^grading\/sub1/
     script:
         - /bin/bash ./src/test/test-jar-sources.sh
 
@@ -64,6 +65,6 @@ jar-is-executable:
     stage: check-jar
     rules:
       - if: $CI_COMMIT_BRANCH =~ /^verify\/jar/
-      - if: $CI_COMMIT_BRANCH =~ /^verify\/all/
+      - if: $CI_COMMIT_BRANCH =~ /^grading\/sub1/
     script:
         - /bin/bash ./src/test/test-jar-executable.sh
