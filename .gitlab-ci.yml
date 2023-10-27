@@ -25,6 +25,7 @@ test-model-class:
     - if: $CI_COMMIT_BRANCH =~ /^grading\/sub1/
   script:
     - mvn test -Dtest="BasicTest"
+  when: always
 
 # test the tictactoe model with a default board size of 3 x 3
 test-default-board-size:
@@ -34,6 +35,7 @@ test-default-board-size:
       - if: $CI_COMMIT_BRANCH =~ /^grading\/sub1/
     script:
         - mvn test -Dtest="DefaultBoardSizePlayTest"
+    when: always
 
 # test the tictactoe model with a variable board size of n x n
 test-variable-board-size:
@@ -43,6 +45,7 @@ test-variable-board-size:
       - if: $CI_COMMIT_BRANCH =~ /^grading\/sub1/
     script:
         - mvn test -Dtest="VariableBoardSizePlayTest"
+    when: always
 
 # test whether a single jar file exists within the ./jar/ directory
 jar-exists:
@@ -52,6 +55,7 @@ jar-exists:
       - if: $CI_COMMIT_BRANCH =~ /^grading\/sub1/
     script:
         - /bin/bash ./src/test/test-jar-exists.sh
+    when: always
 
 jar-has-sources:
     stage: check-jar
@@ -60,6 +64,7 @@ jar-has-sources:
       - if: $CI_COMMIT_BRANCH =~ /^grading\/sub1/
     script:
         - /bin/bash ./src/test/test-jar-sources.sh
+    when: always
 
 jar-is-executable:
     stage: check-jar
@@ -68,3 +73,4 @@ jar-is-executable:
       - if: $CI_COMMIT_BRANCH =~ /^grading\/sub1/
     script:
         - /bin/bash ./src/test/test-jar-executable.sh
+    when: always
