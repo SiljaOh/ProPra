@@ -7,6 +7,8 @@ import de.lmu.bio.ifi.basicpackage.BasicBoard;
 import static de.lmu.bio.ifi.GameStatus.*;
 
 public class TicTacToe extends BasicBoard implements Game {
+
+
     public TicTacToe(int size) {
 
         this.board= new int[size][size];
